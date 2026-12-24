@@ -649,6 +649,8 @@ services:
     image: redis:7.0-alpine
     container_name: WeKnora-redis
     command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
     restart: always
     networks:
       - WeKnora-network
@@ -1142,6 +1144,7 @@ networks:
 volumes:
   docreader-auth:
   postgres-data:
+  redis_data:
   data-files:
   minio_data:
   neo4j-data:
